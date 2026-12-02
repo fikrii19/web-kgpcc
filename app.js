@@ -72,6 +72,14 @@
       { nama: "Dafa Almer Dzaky", jabatan: "Pramukantor", foto: "foto/dafa-almer-dzaky.jpg", kartu: "kartu/dafa-almer-dzaky.jpg", idcard: "https://q.me-qr.com/h205b789" } ]}
   ];
 
+  /* ID card gaya portofolio: semua anggota diarahkan ke idcard.html?id=<nama-file-foto>.
+     Anggota yang sudah punya halaman sendiri (rafaalfaraby10-web) dibiarkan. */
+  divisi.forEach(d => d.anggota.forEach(m => {
+    if (m.idcard && m.idcard.includes("rafaalfaraby10-web")) return;
+    m.idcard = "idcard.html?id=" + m.foto.replace(/^foto\//, "").replace(/\.jpg$/, "");
+  }));
+
+
   /* ===== FUNGSI BANTU ===== */
   // textContent dipakai (bukan innerHTML) supaya data aman dari injeksi HTML
   function el(tag, className, text) {
