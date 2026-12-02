@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beranda | KG PCC 08</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-halaman="beranda">
+<!-- header dan footer dibuat otomatis oleh app.js -->
+<main>
+  <!-- 1. HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">KG PCC 08 &bull; PruMedia</span>
+      <h1>SMK Prudent School</h1>
+      <p>Sebuah kantor pembelajaran di taman kehidupan. Sekolah kejuruan berbasis perkantoran di Kota Tangerang.</p>
+      <div class="hero-aksi">
+        <a class="btn-utama" href="#jurusan">Lihat 4 jurusan</a>
+        <a class="btn-garis" href="#visi-misi">Visi &amp; misi</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. TENTANG -->
+  <section class="tentang" id="tentang">
+    <div class="wrap tentang-grid">
+      <div>
+        <span class="eyebrow">Tentang kami</span>
+        <h2>Profil &amp; Model Pembelajaran</h2>
+        <p>Sekolah menengah kejuruan ini membentuk tenaga pendukung manajemen bisnis dan perkantoran (business support management system). Belajarnya terintegrasi dengan layanan bisnis manajemen perkantoran (virtual office), jadi siswa belajar langsung di lingkungan kerja yang nyata. Modelnya disebut Real Life &ndash; Job Spiritual &ndash; Learning.</p>
+        <p>Yayasan Pendidikan Adhi Putra berdiri tahun 1994 dan menaungi SMEA Pelita Bangsa di Kota Tangerang dengan dua jurusan awal, Akuntansi dan Sekretaris. Pada Mei 2009 namanya berganti menjadi SMK Prudent School. Kurikulumnya memakai Kurikulum Merdeka yang berbasis kompetensi dan proyek, ditambah kurikulum mandiri sekolah. Pembelajaran didukung aplikasi Prunus DigiApps.</p>
+        <p class="alamat">Alamat: Jl. Tugu Karya I No.1A No 256, Poris Plawad Utara, Kec. Cipondoh, Kota Tangerang, Banten 15141.</p>
+      </div>
+      <div class="foto-gedung"><img src="img/gedung.png" alt="Gedung SMK Prudent School berwarna biru tua"></div>
+    </div>
+    <div class="wrap" id="visi-misi">
+      <div class="vm-grid">
+        <div class="vm-visi">
+          <span class="eyebrow">Visi</span>
+          <blockquote>&ldquo;Sebuah kantor pembelajaran di taman kehidupan&rdquo;</blockquote>
+          <ol id="visiList"></ol>
+        </div>
+        <div class="vm-misi">
+          <span class="eyebrow">Misi</span>
+          <ol id="misiList"></ol>
+        </div>
+      </div>
+      <div class="stats" id="stats"></div>
+    </div>
+  </section>
+
+  <!-- 3. JURUSAN (layanan) -->
+  <section id="jurusan" class="layanan">
+    <div class="wrap center">
+      <span class="eyebrow">Kompetensi keahlian</span>
+      <h2>4 jurusan di SMK Prudent School</h2>
+      <p class="sub">Pilih jurusan untuk melihat kurikulum, alat praktik, sertifikasi, dan galeri kegiatannya.</p>
+      <div class="kartu-grid" id="jurusanList" style="text-align:left"></div>
+    </div>
+  </section>
+
+  <!-- 4. CIRI KHAS -->
+  <section class="nilai">
+    <div class="wrap">
+      <span class="eyebrow">Ciri khas</span>
+      <h2>Yang membedakan SMK Prudent School</h2>
+      <p class="sub">Hal-hal yang membedakan sekolah ini dari sekolah lain.</p>
+      <div class="nilai-grid" id="nilaiList"></div>
+    </div>
+  </section>
+
+  <!-- 5. PROFIL PRUMEDIA -->
+  <section class="profil" id="prumedia">
+    <div class="wrap">
+      <div class="profil-atas">
+        <div class="profil-logo"><img src="img/logo-prumedia.png" alt="Logo PruMedia - PrudentMedia"></div>
+        <div>
+          <span class="eyebrow">Profil perusahaan</span>
+          <h2>PruMedia &bull; PrudentMedia</h2>
+          <p class="profil-tag">Pusat Informasi Kompetensi Keahlian</p>
+          <p>PruMedia dijalankan oleh tim KG PCC 08 di SMK Prudent School. Tim ini disusun seperti agensi: ada pimpinan, manajemen inti, dan divisi kreatif, desain, media sosial, humas, serta teknologi yang mengerjakan project secara nyata.</p>
+          <div class="stats" id="profilStats"></div>
+          <div class="hero-aksi">
+            <a class="btn-utama" href="#struktur">Lihat struktur tim</a>
+            <a class="btn-garis-gelap" href="project.html">Lihat project</a>
+          </div>
+        </div>
+      </div>
+      <div class="struktur-kepala" id="struktur">
+        <h3 class="profil-judul">Struktur tim</h3>
+      </div>
+      <div class="struktur-kartu" id="memberList" data-gaya="kartu"></div>
+    </div>
+  </section>
+
+</main>
+<script src="app.js"></script>
+</body>
+</html>

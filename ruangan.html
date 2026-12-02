@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penggunaan Ruangan | KG PCC 08</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-halaman="project">
+<!-- header dan footer dibuat otomatis oleh app.js -->
+<main>
+  <section class="hero kecil">
+    <div class="wrap"><h1>Penggunaan Ruangan</h1><p>Panduan memakai ruang arsip, kantin, dan kamar mandi.</p></div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <a class="back" href="project.html" style="display:inline-block;margin-bottom:8px;color:var(--navy);font-weight:600;text-decoration:none">&larr; Kembali ke daftar project</a>
+      <div id="ruangan">
+
+  <!-- ===== HALAMAN: BERANDA ===== -->
+  <div class="page" id="penggunaan-ruangan">
+    <h2 class="judul">Pakai ruangan dengan benar, jaga bersama.</h2 class="judul">
+    <p class="lead">Pilih ruangan di bawah untuk melihat cara penggunaannya, aturannya, dan hal yang perlu kamu tahu sebelum masuk.</p>
+    <div class="grid" style="margin-top:32px">
+      <a class="pintu" href="#arsip" style="--c:var(--teal)"><h3>Ruang arsip</h3><p>Cara memakai rak dan map, serta menyortir dokumen.</p></a>
+      <a class="pintu" href="#kantin" style="--c:var(--orange)"><h3>Kantin</h3><p>Daftar menu, harga, dan aturan di kantin.</p></a>
+      <a class="pintu" href="#kamar-mandi" style="--c:var(--red)"><h3>Kamar mandi</h3><p>Larangan merusak fasilitas dan cara melapor.</p></a>
+    </div>
+  </div>
+
+  <!-- ===== HALAMAN: RUANG ARSIP ===== -->
+  <div class="page" id="arsip">
+    <a class="back" href="#penggunaan-ruangan">&larr; Kembali ke daftar ruangan</a>
+    <div class="hero-teal">
+      <h2 class="judul">Ruang arsip</h2 class="judul">
+      <p class="lead">Dokumen yang rapi gampang dicari. Ikuti langkah menyortir ini setiap kali menaruh atau mengambil dokumen.</p>
+    </div>
+
+    <h2>Foto ruang arsip</h2>
+    <div class="galeri" id="galeriArsip"></div>
+
+    <h2>Cara menyortir dokumen</h2>
+    <ol class="langkah">
+      <li><b>Kumpulkan dokumen.</b> Taruh semua dokumen yang mau diarsipkan di meja sortir, jangan langsung ke rak.</li>
+      <li><b>Pisahkan menurut jenis.</b> Misalnya surat masuk, surat keluar, laporan, dan tugas.</li>
+      <li><b>Urutkan menurut tanggal.</b> Dokumen terbaru di paling atas.</li>
+      <li><b>Beri label.</b> Tulis jenis dan periode di map atau ordner, contoh: "Laporan - Nov 2026".</li>
+      <li><b>Simpan di rak yang sesuai.</b> Cocokkan label map dengan label rak.</li>
+      <li><b>Catat di buku log.</b> Tulis nama, tanggal, dan dokumen yang disimpan atau diambil.</li>
+    </ol>
+
+    <h2>Barang di ruang arsip dan cara memakainya</h2>
+    <div class="grid" id="barangArsip"></div>
+
+    <h2>Saran untuk ruang arsip</h2>
+    <div class="grid saran" id="saranArsip"></div>
+
+    <div class="catatan"><b>Ingat:</b> dokumen tidak boleh dibawa keluar ruangan tanpa dicatat di buku log.</div>
+    <div class="kontak" id="kontakArsip"></div>
+  </div>
+
+  <!-- ===== HALAMAN: KANTIN ===== -->
+  <div class="page" id="kantin">
+    <a class="back" href="#penggunaan-ruangan">&larr; Kembali ke daftar ruangan</a>
+    <div class="hero-orange">
+      <h2 class="judul">Menu kantin</h2 class="judul">
+      <p class="lead">Harga di bawah ini contoh. Ganti dengan menu dan harga kantin yang sebenarnya.</p>
+    </div>
+
+    <h2>Foto kantin</h2>
+    <div class="galeri" id="galeriKantin"></div>
+
+    <h2>Daftar menu</h2>
+    <div class="tabs" id="tabMenu" role="group" aria-label="Kategori menu"></div>
+    <div class="grid" id="daftarMenu"></div>
+
+    <h2>Stand dan QR code</h2>
+    <p class="sub" style="color:#5b6b78;margin-bottom:14px">Tiap stand punya QR code sendiri. Scan untuk melihat menu dan harga stand tersebut.</p>
+    <div class="grid" id="daftarStand"></div>
+
+    <h2>Saran untuk kantin</h2>
+    <div class="grid saran" id="saranKantin"></div>
+    <h3 style="margin:24px 0 12px;color:var(--navy)">Cara membuat QR code stand</h3>
+    <ol class="langkah">
+      <li><b>Siapkan menu dan harga tiap stand.</b> Bisa di Google Sheets atau Google Docs, atau halaman web.</li>
+      <li><b>Salin link-nya.</b> Pastikan link bisa dibuka siapa saja yang punya link, dan bukan file di laptopmu.</li>
+      <li><b>Buat QR code dari link itu</b> memakai pembuat QR code gratis di internet.</li>
+      <li><b>Simpan gambarnya di folder <code>qr</code></b>, lalu isi nama filenya di data <code>stands</code> pada kode.</li>
+      <li><b>Cetak dan tempel di stand.</b> Tes scan dari HP sebelum ditempel.</li>
+    </ol>
+
+    <h2>Aturan di kantin</h2>
+    <div class="grid">
+      <div class="card"><h3>Kembalikan peralatan</h3>Piring, gelas, dan sendok dikembalikan ke tempatnya setelah makan.</div>
+      <div class="card"><h3>Buang sampah pada tempatnya</h3>Pisahkan sampah sisa makanan dan plastik.</div>
+      <div class="card"><h3>Antre dengan tertib</h3>Pesan sesuai urutan datang.</div>
+    </div>
+
+    <div class="kontak" id="kontakKantin"></div>
+  </div>
+
+  <!-- ===== HALAMAN: KAMAR MANDI ===== -->
+  <div class="page" id="kamar-mandi">
+    <a class="back" href="#penggunaan-ruangan">&larr; Kembali ke daftar ruangan</a>
+    <div class="hero-red">
+      <h2 class="judul">Jangan rusak fasilitas kamar mandi.</h2 class="judul">
+      <p class="lead">Fasilitas ini dipakai bersama. Kalau rusak, semua orang yang repot.</p>
+    </div>
+
+    <h2>Foto kamar mandi</h2>
+    <div class="galeri" id="galeriKamarMandi"></div>
+
+    <h2>Yang dilarang</h2>
+    <ul class="larangan">
+      <li><b>Corat-coret dinding atau pintu.</b> Termasuk menempel stiker.</li>
+      <li><b>Membuang sampah ke kloset.</b> Tisu, pembalut, dan plastik harus ke tempat sampah.</li>
+      <li><b>Merusak keran, gayung, kunci, dan lampu.</b> Pakai dengan lembut, jangan dipukul atau ditarik paksa.</li>
+      <li><b>Membuang air secara boros.</b> Matikan keran setelah dipakai.</li>
+      <li><b>Merokok di dalam kamar mandi.</b></li>
+    </ul>
+
+    <h2>Saran untuk kamar mandi</h2>
+    <div class="grid saran" id="saranKamarMandi"></div>
+
+    <h2>Contoh isi poster doa</h2>
+    <div class="grid">
+      <div class="poster"><h3>Doa masuk kamar mandi</h3>
+        <p class="lafal">Allahumma inni a'udzu bika minal khubutsi wal khabaits.</p>
+        <p class="arti">Ya Allah, aku berlindung kepada-Mu dari setan laki-laki dan setan perempuan.</p></div>
+      <div class="poster"><h3>Doa keluar kamar mandi</h3>
+        <p class="lafal">Ghufraanaka. Alhamdulillahilladzi adzhaba 'annil adza wa 'aafaani.</p>
+        <p class="arti">Aku memohon ampunan-Mu. Segala puji bagi Allah yang telah menghilangkan kotoran dariku dan menyehatkanku.</p></div>
+    </div>
+
+    <div class="kontak" id="kontakKamarMandi"></div>
+  </div>
+      </div>
+    </div>
+  </section>
+</main>
+<dialog class="lightbox" id="lightbox" aria-label="Foto diperbesar">
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button type="button" class="tutup" id="lbTutup" aria-label="Tutup foto">&#10005;</button>
+</dialog>
+<script src="ruangan.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

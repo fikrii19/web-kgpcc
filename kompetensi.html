@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informasi Kompetensi Keahlian | KG PCC 08</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .fade-in {
+            animation: fadeIn 0.35s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Navbar dengan Logo Gambar -->
+    <nav class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="#" class="flex items-center gap-3 group">
+                    <img
+                        src="img/logo-prumedia.png"
+                        alt="Logo PruMedia - PrudentMedia"
+                        onerror="this.style.display='none'; document.getElementById('logo-fallback').classList.remove('hidden');"
+                        class="h-11 w-auto max-w-[170px] object-contain"
+                    >
+                    <div id="logo-fallback" class="hidden w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center text-white font-extrabold text-sm shadow-md">
+                        PM
+                    </div>
+                    <div class="hidden sm:block border-l border-slate-200 pl-3">
+                        <span class="font-extrabold text-sm tracking-tight text-slate-900 group-hover:text-indigo-600 transition">SMK PRUDENT SCHOOL</span>
+                        <p class="text-[11px] text-slate-500 -mt-0.5">Bekerja,Mengalami,Belajar tanpa henti</p>
+                    </div>
+                </a>
+                <div class="flex items-center space-x-6 md:space-x-8 text-sm font-semibold text-slate-600">
+                    <a href="project.html" class="hover:text-indigo-600 transition">&larr; Kembali ke Project</a>
+                    <a href="#jurusan" class="hover:text-indigo-600 transition">Profil & Galeri</a>
+                    <a href="#perbandingan" class="hover:text-indigo-600 transition">Perbandingan</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative overflow-hidden bg-slate-900 text-white py-20 lg:py-24">
+        <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#4f46e5_1px,transparent_1px)] [background-size:20px_20px]"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <span class="inline-block py-1 px-3 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 text-xs font-semibold tracking-wider uppercase mb-4">
+                Informasi Kompetensi Keahlian
+            </span>
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
+                Kenali 4 Jurusan Unggulan <br class="hidden md:block">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400">
+                    Sesuai Minat & Bakatmu
+                </span>
+            </h1>
+            <p class="max-w-2xl mx-auto text-slate-300 text-lg mb-8">
+                Pelajari kurikulum, alat praktik, sertifikasi resmi, galeri 10 foto kegiatan tiap divisi, hingga peluang karier dan studi lanjut.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#jurusan" class="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-8 py-3.5 rounded-xl transition shadow-lg shadow-indigo-600/30">
+                    Lihat Detail & Galeri
+                </a>
+                <a href="#perbandingan" class="bg-slate-800 hover:bg-slate-700 text-white font-semibold px-8 py-3.5 rounded-xl border border-slate-700 transition">
+                    Bandingkan Jurusan
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Section Detail Jurusan (Interactive Tabs) -->
+    <section id="jurusan" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-3">Divisi Kompetensi Keahlian</h2>
+            <p class="text-slate-600 max-w-2xl mx-auto">Pilih salah satu tab divisi jurusan di bawah ini untuk melihat informasi mendalam serta 10 foto dokumentasi praktik dan aktivitas jurusan.</p>
+        </div>
+
+        <!-- Tab Buttons -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10" id="tab-buttons">
+            <button type="button" onclick="selectJurusan('tkj')" id="btn-tkj" class="tab-btn p-5 rounded-2xl border-2 text-left transition-all duration-200 bg-white shadow-sm hover:shadow-md">
+                <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center text-xl mb-3">
+                    <i class="fas fa-network-wired"></i>
+                </div>
+                <h3 class="font-bold text-lg text-slate-900">TKJ</h3>
+                <p class="text-xs text-slate-500 line-clamp-1">Teknik Komputer & Jaringan</p>
+            </button>
+
+            <button type="button" onclick="selectJurusan('dkv')" id="btn-dkv" class="tab-btn p-5 rounded-2xl border-2 border-slate-200 text-left transition-all duration-200 bg-white shadow-sm hover:shadow-md">
+                <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center text-xl mb-3">
+                    <i class="fas fa-palette"></i>
+                </div>
+                <h3 class="font-bold text-lg text-slate-900">DKV</h3>
+                <p class="text-xs text-slate-500 line-clamp-1">Desain Komunikasi Visual</p>
+            </button>
+
+            <button type="button" onclick="selectJurusan('mplb')" id="btn-mplb" class="tab-btn p-5 rounded-2xl border-2 border-slate-200 text-left transition-all duration-200 bg-white shadow-sm hover:shadow-md">
+                <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl mb-3">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+                <h3 class="font-bold text-lg text-slate-900">MPLB</h3>
+                <p class="text-xs text-slate-500 line-clamp-1">Manajemen Perkantoran & Layanan Bisnis</p>
+            </button>
+
+            <button type="button" onclick="selectJurusan('akl')" id="btn-akl" class="tab-btn p-5 rounded-2xl border-2 border-slate-200 text-left transition-all duration-200 bg-white shadow-sm hover:shadow-md">
+                <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl mb-3">
+                    <i class="fas fa-calculator"></i>
+                </div>
+                <h3 class="font-bold text-lg text-slate-900">AKL</h3>
+                <p class="text-xs text-slate-500 line-clamp-1">Akuntansi & Keuangan Lembaga</p>
+            </button>
+        </div>
+
+        <!-- Dynamic Content Container -->
+        <div id="jurusan-detail" class="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden fade-in">
+            <!-- Diisi otomatis oleh JavaScript -->
+        </div>
+    </section>
+
+    <!-- Tabel Perbandingan Singkat -->
+    <section id="perbandingan" class="py-20 bg-slate-100 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900">Ringkasan Perbandingan 4 Jurusan</h2>
+                <p class="text-slate-600 mt-2">Bandingkan fokus keahlian, software/alat, dan sertifikasi tiap jurusan secara cepat.</p>
+            </div>
+            <div class="overflow-x-auto bg-white rounded-2xl shadow-sm border border-slate-200">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-800 text-white text-sm">
+                            <th class="p-4 font-semibold">Jurusan</th>
+                            <th class="p-4 font-semibold">Fokus Utama</th>
+                            <th class="p-4 font-semibold">Software / Alat Utama</th>
+                            <th class="p-4 font-semibold">Sertifikasi Kompetensi</th>
+                            <th class="p-4 font-semibold">Rekomendasi Kuliah</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 text-sm">
+                        <tr class="hover:bg-blue-50/50">
+                            <td class="p-4 font-bold text-blue-600">TKJ</td>
+                            <td class="p-4">Infrastruktur Jaringan, Server, Fiber Optik & Keamanan Siber</td>
+                            <td class="p-4">MikroTik WinBox, Cisco Packet Tracer, Linux Server, OTDR & Splicer</td>
+                            <td class="p-4">MTCNA (MikroTik) & BNSP Teknisi Jaringan</td>
+                            <td class="p-4">Teknik Informatika, Sistem Informasi, Teknik Telekomunikasi</td>
+                        </tr>
+                        <tr class="hover:bg-purple-50/50">
+                            <td class="p-4 font-bold text-purple-600">DKV</td>
+                            <td class="p-4">Desain Grafis, Branding, Fotografi, Videografi & UI/UX</td>
+                            <td class="p-4">Adobe Illustrator, Photoshop, Premiere Pro, Figma, Kamera DSLR</td>
+                            <td class="p-4">Adobe Certified Professional & BNSP Desain Grafis</td>
+                            <td class="p-4">Desain Komunikasi Visual, Desain Produk, Film & Televisi</td>
+                        </tr>
+                        <tr class="hover:bg-emerald-50/50">
+                            <td class="p-4 font-bold text-emerald-600">MPLB</td>
+                            <td class="p-4">Administrasi Digital, Kearsipan, Public Relations & Layanan Bisnis</td>
+                            <td class="p-4">Microsoft Office 365, Google Workspace, Aplikasi Arsip Digital</td>
+                            <td class="p-4">BNSP Administrasi Perkantoran & Microsoft Office Specialist</td>
+                            <td class="p-4">Manajemen Bisnis, Administrasi Publik, Ilmu Komunikasi</td>
+                        </tr>
+                        <tr class="hover:bg-amber-50/50">
+                            <td class="p-4 font-bold text-amber-600">AKL</td>
+                            <td class="p-4">Pembukuan Keuangan, Perpajakan, Audit & Akuntansi Komputer</td>
+                            <td class="p-4">MYOB Accounting, Accurate, Zahir, Microsoft Excel Advanced</td>
+                            <td class="p-4">BNSP Teknisi Akuntansi Pratama & Sertifikasi Accurate</td>
+                            <td class="p-4">Akuntansi, Perpajakan, Manajemen Keuangan, Ekonomi Pembangunan</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal untuk Melihat Foto Besar -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-sm items-center justify-center p-4" onclick="closeLightbox()">
+        <div class="relative max-w-4xl w-full bg-slate-900 rounded-2xl overflow-hidden border border-slate-700 shadow-2xl" onclick="event.stopPropagation()">
+            <button type="button" onclick="closeLightbox()" aria-label="Tutup galeri" class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-black/60 hover:bg-black text-white flex items-center justify-center transition">
+                <i class="fas fa-times text-lg"></i>
+            </button>
+            <button type="button" onclick="stepLightbox(-1)" aria-label="Foto sebelumnya" class="hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-black/60 hover:bg-black text-white items-center justify-center transition">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button type="button" onclick="stepLightbox(1)" aria-label="Foto berikutnya" class="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-black/60 hover:bg-black text-white items-center justify-center transition">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+            <img id="lightbox-img" src="" alt="" class="w-full max-h-[75vh] object-cover bg-slate-800">
+            <div class="p-4 md:p-5 bg-slate-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                    <span id="lightbox-badge" class="text-xs font-bold uppercase tracking-wider text-indigo-400"></span>
+                    <p id="lightbox-caption" class="text-sm md:text-base font-semibold mt-0.5"></p>
+                </div>
+                <span id="lightbox-counter" class="text-xs text-slate-400 shrink-0"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-10 text-center text-sm">
+        <div class="max-w-7xl mx-auto px-4">
+            <p class="font-semibold text-white mb-1">PruMedia • PrudentMedia — Pusat Informasi Kompetensi Keahlian</p>
+            <p>JJl. Tugu Karya I No. 1A / Jl. KH Hasyim Ashari Gg. Tugu Karya 1A No. 256, Poris Plawad Utara, Kec. Cipondoh, Kota Tangerang, Banten 15141| Email: info@prumedia.sch.id</p>
+            <p class="mt-4 text-xs text-slate-500">&copy; 2026 PruMedia. Hak Cipta Dilindungi.</p>
+        </div>
+    </footer>
+
+    <!-- Data & Script Interaktif -->
+    <script>
+        const dataJurusan = {
+            tkj: {
+                singkatan: "TKJ",
+                nama: "Teknik Komputer dan Jaringan",
+                tagline: "Membangun Infrastruktur Digital, Server & Keamanan Jaringan Masa Depan",
+                warna: "blue",
+                icon: "fa-network-wired",
+                durasi: "3 Tahun (Termasuk PKL Industri 6 Bulan)",
+                deskripsi: "Teknik Komputer dan Jaringan (TKJ) adalah kompetensi keahlian yang berfokus pada penguasaan teknologi perangkat keras (hardware), instalasi sistem operasi, perancangan dan konfigurasi jaringan komputer lokal (LAN) maupun luas (WAN), manajemen server berbasis Linux/Windows, penyambungan kabel serat optik (Fiber Optik), hingga penerapan keamanan jaringan (Cyber Security).",
+                profilSiswa: "Cocok bagi siswa yang menyukai dunia teknologi komputer, senang memecahkan masalah teknis (troubleshooting), tertarik dengan cara kerja internet, server, dan perangkat jaringan.",
+                materi: [
+                    "Perakitan PC, Troubleshooting Hardware & Instalasi Sistem Operasi",
+                    "Administrasi Infrastruktur Jaringan (Routing, Switching, VLAN, MikroTik & Cisco)",
+                    "Administrasi Sistem Jaringan (Linux Debian/Ubuntu Server, DNS, DHCP, Web & Mail Server)",
+                    "Teknologi Jaringan Berbasis Luas (WAN), Wireless & Fiber Optik (FTTH, Splicing, OTDR)",
+                    "Teknologi Layanan Jaringan (VoIP) & Dasar Keamanan Jaringan (Firewall & Cyber Security)"
+                ],
+                tools: [
+                    "Cisco Packet Tracer & GNS3",
+                    "MikroTik RouterOS & WinBox",
+                    "Linux Server (Debian / Ubuntu)",
+                    "Fusion Splicer, OTDR & OPM (Fiber Optik)",
+                    "LAN Tester, Crimping Tool & Kabel UTP/STP"
+                ],
+                sertifikasi: [
+                    "MTCNA (MikroTik Certified Network Associate)",
+                    "Sertifikasi Kompetensi BNSP Klaster Teknisi Jaringan Komputer",
+                    "Sertifikat Praktik Kerja Lapangan (PKL) Perusahaan ISP / IT Support"
+                ],
+                prospek: [
+                    "Network Engineer / Network Administrator",
+                    "IT Support Specialist & System Administrator",
+                    "Teknisi Instalasi & Maintenance Fiber Optik (ISP)",
+                    "Cloud Infrastructure & Data Center Technician",
+                    "Wirausaha Layanan Internet (RT/RW Net) & Servis Komputer"
+                ],
+                kuliah: "Teknik Informatika, Sistem Informasi, Teknik Komputer, Teknik Telekomunikasi, dan Rekayasa Keamanan Siber.",
+                fasilitas: "Lab Jaringan Cisco & MikroTik, Ruang Server Mandiri ber-AC, Workshop Perakitan PC, dan Perangkat Praktik Fiber Optik Lengkap.",
+                galeri: [
+                    { src: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80", caption: "Rak Server & Infrastruktur Data Center" },
+                    { src: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=800&q=80", caption: "Perangkat Switch & Manajemen Kabel Jaringan" },
+                    { src: "https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=800&q=80", caption: "Perakitan & Pemeriksaan Komponen Hardware PC" },
+                    { src: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80", caption: "Analisis Sirkuit & Perangkat Elektronik" },
+                    { src: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=80", caption: "Konfigurasi Keamanan & Monitoring Jaringan" },
+                    { src: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80", caption: "Administrasi Sistem & Terminal Linux Server" },
+                    { src: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80", caption: "Praktik Kerja Lapangan & Troubleshooting Teknis" },
+                    { src: "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80", caption: "Diskusi Topologi & Pemecahan Masalah Tim" },
+                    { src: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80", caption: "Konektivitas Global & Teknologi Cloud" },
+                    { src: "https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=800&q=80", caption: "Skrip Otomatisasi & Konfigurasi Perangkat" }
+                ]
+            },
+            dkv: {
+                singkatan: "DKV",
+                nama: "Desain Komunikasi Visual",
+                tagline: "Mengubah Ide Kreatif Menjadi Karya Visual yang Komunikatif & Bernilai Jual",
+                warna: "purple",
+                icon: "fa-palette",
+                durasi: "3 Tahun (Termasuk PKL Industri 6 Bulan)",
+                deskripsi: "Desain Komunikasi Visual (DKV) merupakan jurusan yang memadukan seni rupa, ilmu komunikasi, dan teknologi digital untuk menyampaikan pesan secara efektif melalui media visual. Siswa dibimbing mulai dari dasar menggambar, tipografi, teori warna, hingga produksi desain grafis profesional, fotografi komersial, videografi, animasi 2D/3D, serta perancangan antarmuka digital (UI/UX).",
+                profilSiswa: "Cocok bagi siswa yang memiliki imajinasi tinggi, suka menggambar atau mendesain, tertarik pada dunia fotografi, sinematografi, konten kreatif media sosial, dan estetika visual.",
+                materi: [
+                    "Dasar-Dasar Seni Rupa, Sketsa, Tipografi & Teori Warna",
+                    "Desain Grafis Percetakan, Desain Kemasan (Packaging) & Brand Identity",
+                    "Fotografi Komersial, Produk & Teknik Pencahayaan (Lighting Studio)",
+                    "Videografi, Sinematografi, Penyuntingan Video & Motion Graphic",
+                    "Ilustrasi Digital & Perancangan Antarmuka Aplikasi/Web (UI/UX Design)"
+                ],
+                tools: [
+                    "Adobe Illustrator & CorelDRAW (Vektor)",
+                    "Adobe Photoshop (Manipulasi Foto)",
+                    "Adobe Premiere Pro & After Effects (Video & Motion)",
+                    "Figma (UI/UX Prototyping)",
+                    "Kamera DSLR/Mirrorless, Gimbal & Pen Tablet Wacom"
+                ],
+                sertifikasi: [
+                    "Adobe Certified Professional (ACP) in Visual Design",
+                    "Sertifikasi Kompetensi BNSP Skema Desainer Grafis Muda",
+                    "Portofolio Karya Kreatif & Sertifikat PKL Agensi / Studio Kreatif"
+                ],
+                prospek: [
+                    "Graphic Designer & Brand Identity Specialist",
+                    "UI/UX Designer untuk Aplikasi & Website",
+                    "Fotografer Komersial, Videografer & Video Editor",
+                    "Motion Graphic Artist & Animator 2D",
+                    "Creative Content Creator & Freelancer Desain Internasional"
+                ],
+                kuliah: "Desain Komunikasi Visual (DKV), Desain Produk, Desain Interior, Seni Rupa Murni, Animasi, dan Film & Televisi.",
+                fasilitas: "Lab Komputer Grafis High-Spec (iMac & PC Rendering), Studio Foto & Green Screen Kedap Suara, Peralatan Lighting Studio, dan Kamera Profesional.",
+                galeri: [
+                    { src: "https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=800&q=80", caption: "Eksplorasi Warna, Tipografi & Layout Desain" },
+                    { src: "https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=800&q=80", caption: "Produksi Desain Grafis & Identitas Visual" },
+                    { src: "https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=800&q=80", caption: "Sesi Fotografi & Pengaturan Kamera Studio" },
+                    { src: "https://images.unsplash.com/photo-1574717024653-61fd234d462f?auto=format&fit=crop&w=800&q=80", caption: "Editing Video, Color Grading & Motion Graphic" },
+                    { src: "https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=800&q=80", caption: "Perancangan Wireframe & Antarmuka UI/UX" },
+                    { src: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80", caption: "Dasar Seni Rupa, Sketsa & Ilustrasi Manual" },
+                    { src: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80", caption: "Karya Seni Digital & Eksperimen Visual 3D" },
+                    { src: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=800&q=80", caption: "Penyusunan Portofolio & Desain Produk" },
+                    { src: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=800&q=80", caption: "Pengambilan Gambar Lapangan & Sinematografi" },
+                    { src: "https://images.unsplash.com/photo-1522542550221-31fd19575a2d?auto=format&fit=crop&w=800&q=80", caption: "Review Karya & Presentasi Konsep Kreatif" }
+                ]
+            },
+            mplb: {
+                singkatan: "MPLB",
+                nama: "Manajemen Perkantoran dan Layanan Bisnis",
+                tagline: "Mencetak Profesional Administrasi Modern & Tata Kelola Bisnis Digital",
+                warna: "emerald",
+                icon: "fa-briefcase",
+                durasi: "3 Tahun (Termasuk PKL Industri 6 Bulan)",
+                deskripsi: "Manajemen Perkantoran dan Layanan Bisnis (MPLB)—yang sebelumnya dikenal sebagai OTKP—adalah kompetensi keahlian yang mempersiapkan tenaga profesional di bidang tata kelola administrasi perkantoran modern, manajemen kearsipan digital, korespondensi bisnis dua bahasa, hubungan masyarakat (Public Relations), keprotokolan acara, serta pelayanan prima pelanggan berbasis teknologi.",
+                profilSiswa: "Cocok bagi siswa yang rapi, terorganisir, memiliki kemampuan komunikasi yang baik, teliti dalam mengelola dokumen, serta percaya diri dalam berinteraksi dan melayani klien.",
+                materi: [
+                    "Teknologi Perkantoran, Pengetikan Cepat (10 Jari) & Otomatisasi Dokumen",
+                    "Pengelolaan Kearsipan Konvensional & Sistem Arsip Elektronik (E-Filing)",
+                    "Korespondensi Bisnis Bahasa Indonesia & Bahasa Inggris (Business English)",
+                    "Manajemen Humas (Public Relations), Keprotokolan & Event Organizer",
+                    "Pengelolaan Sarana Prasarana Kantor, Logistik & Layanan Pelanggan Prima"
+                ],
+                tools: [
+                    "Microsoft Office 365 (Word, Excel, PowerPoint, Outlook)",
+                    "Google Workspace (Docs, Sheets, Drive, Calendar)",
+                    "Aplikasi Sistem Informasi Kearsipan Digital",
+                    "Mesin Kantor Modern (Scanner High-Speed, Mesin Penghancur Kertas, PABX)"
+                ],
+                sertifikasi: [
+                    "Sertifikasi Kompetensi BNSP Klaster Administrasi Perkantoran",
+                    "Microsoft Office Specialist (MOS) Certification",
+                    "Sertifikat Praktik Kerja Lapangan (PKL) Instansi Pemerintah / Perusahaan Korporasi"
+                ],
+                prospek: [
+                    "Staf Administrasi Perkantoran (Administration Officer)",
+                    "Sekretaris Eksekutif & Asisten Pribadi Pimpinan",
+                    "Staf Sumber Daya Manusia (HRD / Personalia Admin)",
+                    "Customer Service, Resepsionis & Public Relations Officer",
+                    "Staf Pengadaan (Procurement) & Administrasi Logistik"
+                ],
+                kuliah: "Manajemen Bisnis, Administrasi Bisnis, Administrasi Publik, Ilmu Komunikasi, Hubungan Masyarakat (PR), dan Manajemen SDM.",
+                fasilitas: "Ruang Mini Office Simulasi Korporasi, Ruang Rapat (Meeting Room) Standar Industri, Lab Komputer Administrasi, dan Peralatan Resepsionis.",
+                galeri: [
+                    { src: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80", caption: "Simulasi Ruang Kantor & Tata Letak Modern" },
+                    { src: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=80", caption: "Koordinasi Tim, Rapat & Manajemen Proyek" },
+                    { src: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80", caption: "Pelatihan Komunikasi Bisnis & Presentasi" },
+                    { src: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=800&q=80", caption: "Layanan Pelanggan Prima & Hubungan Masyarakat" },
+                    { src: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80", caption: "Pengelolaan Dokumen, Jadwal & Administrasi Digital" },
+                    { src: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80", caption: "Simulasi Keprotokolan & Pertemuan Resmi" },
+                    { src: "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=800&q=80", caption: "Kolaborasi Perkantoran Berbasis Teknologi" },
+                    { src: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=800&q=80", caption: "Evaluasi Kinerja & Tata Kelola Organisasi" },
+                    { src: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80", caption: "Etika Profesi & Penampilan Kerja Profesional" },
+                    { src: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=800&q=80", caption: "Negosiasi Bisnis & Koordinasi Layanan Mitra" }
+                ]
+            },
+            akl: {
+                singkatan: "AKL",
+                nama: "Akuntansi dan Keuangan Lembaga",
+                tagline: "Ketelitian Finansial, Perpajakan & Akuntansi Terkomputerisasi",
+                warna: "amber",
+                icon: "fa-calculator",
+                durasi: "3 Tahun (Termasuk PKL Industri 6 Bulan)",
+                deskripsi: "Akuntansi dan Keuangan Lembaga (AKL) adalah kompetensi keahlian yang mempelajari proses pencatatan, penggolongan, pengikhtisaran, hingga pelaporan transaksi keuangan secara akurat. Pembelajaran mencakup siklus akuntansi manual maupun terkomputerisasi untuk perusahaan jasa, dagang, manufaktur, instansi pemerintah, layanan perbankan, serta administrasi perpajakan nasional.",
+                profilSiswa: "Cocok bagi siswa yang teliti, menyukai hitungan dan analisis data keuangan, jujur, sistematis, serta tertarik bekerja di sektor perbankan, keuangan perusahaan, maupun perpajakan.",
+                materi: [
+                    "Akuntansi Dasar & Praktikum Siklus Akuntansi Jasa, Dagang & Manufaktur",
+                    "Komputer Akuntansi Berbasis Software Industri (MYOB, Accurate & Zahir)",
+                    "Administrasi Pajak (Perhitungan & Pelaporan PPh, PPN, serta E-Faktur)",
+                    "Akuntansi Lembaga / Instansi Pemerintah & Keuangan Daerah",
+                    "Pengelolaan Kas, Perbankan Dasar & Aplikasi Pengolah Angka (Spreadsheet)"
+                ],
+                tools: [
+                    "MYOB Accounting & Accurate Accounting Software",
+                    "Zahir Accounting",
+                    "Microsoft Excel (Fungsi Finansial, Pivot Table & Macro Dasar)",
+                    "Aplikasi Perpajakan Digital (e-Billing & e-SPT / Coretax)"
+                ],
+                sertifikasi: [
+                    "Sertifikasi Kompetensi BNSP Skema Teknisi Akuntansi Pratama",
+                    "Sertifikasi Kompetensi Software Accurate / MYOB",
+                    "Sertifikat Praktik Kerja Lapangan (PKL) Perbankan / Kantor Akuntan Publik"
+                ],
+                prospek: [
+                    "Staf Akuntansi (Accounting Staff) & Pembukuan (Bookkeeper)",
+                    "Staf Perpajakan (Tax Officer) & Konsultan Pajak Junior",
+                    "Teller, Customer Service & Staf Operasional Perbankan",
+                    "Junior Auditor di Kantor Akuntan Publik (KAP)",
+                    "Staf Keuangan (Finance & Treasury) & Pengelola Keuangan UMKM"
+                ],
+                kuliah: "Akuntansi, Manajemen Keuangan, Perpajakan, Perbankan Syariah/Konvensional, Ekonomi Pembangunan, dan Ilmu Aktuaria.",
+                fasilitas: "Bank Mini Sekolah (Simulasi Transaksi Perbankan), Lab Komputer Akuntansi Berlisensi Resmi, dan Ruang Simulasi Perpajakan.",
+                galeri: [
+                    { src: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=80", caption: "Penyusunan Laporan Keuangan & Analisis Anggaran" },
+                    { src: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80", caption: "Pengolahan Data Finansial & Grafik Performa" },
+                    { src: "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=800&q=80", caption: "Pemantauan Indikator Keuangan & Pasar" },
+                    { src: "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=800&q=80", caption: "Perencanaan Kas & Manajemen Keuangan" },
+                    { src: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=800&q=80", caption: "Simulasi Transaksi Perbankan & Pembayaran" },
+                    { src: "https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?auto=format&fit=crop&w=800&q=80", caption: "Rekapitulasi Data Spreadsheet & Audit Dasar" },
+                    { src: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80", caption: "Dashboard Akuntansi & Pelaporan Digital" },
+                    { src: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=800&q=80", caption: "Analisis Tren Ekonomi & Angka Finansial" },
+                    { src: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=800&q=80", caption: "Pemeriksaan Dokumen Transaksi & Perpajakan" },
+                    { src: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80", caption: "Konsultasi & Pelaporan Keuangan Profesional" }
+                ]
+            }
+        };
+
+        const colorMap = {
+            blue: {
+                bgLight: "bg-blue-50",
+                bgHeader: "bg-gradient-to-r from-blue-600 to-indigo-700",
+                text: "text-blue-600",
+                border: "border-blue-600",
+                badge: "bg-blue-100 text-blue-700"
+            },
+            purple: {
+                bgLight: "bg-purple-50",
+                bgHeader: "bg-gradient-to-r from-purple-600 to-pink-600",
+                text: "text-purple-600",
+                border: "border-purple-600",
+                badge: "bg-purple-100 text-purple-700"
+            },
+            emerald: {
+                bgLight: "bg-emerald-50",
+                bgHeader: "bg-gradient-to-r from-emerald-600 to-teal-700",
+                text: "text-emerald-600",
+                border: "border-emerald-600",
+                badge: "bg-emerald-100 text-emerald-700"
+            },
+            amber: {
+                bgLight: "bg-amber-50",
+                bgHeader: "bg-gradient-to-r from-amber-500 to-orange-600",
+                text: "text-amber-600",
+                border: "border-amber-500",
+                badge: "bg-amber-100 text-amber-800"
+            }
+        };
+
+        let currentLightboxKode = null;
+        let currentLightboxIndex = 0;
+
+        function fallbackImage(imgEl, judul) {
+            imgEl.onerror = null;
+            imgEl.src = `https://placehold.co/800x500/1e293b/f8fafc?text=${encodeURIComponent(judul)}`;
+        }
+
+        function selectJurusan(kode) {
+            const j = dataJurusan[kode];
+            const c = colorMap[j.warna];
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('border-blue-600', 'border-purple-600', 'border-emerald-600', 'border-amber-500', 'ring-2', 'ring-offset-2');
+                btn.classList.add('border-slate-200');
+            });
+
+            const activeBtn = document.getElementById(`btn-${kode}`);
+            activeBtn.classList.remove('border-slate-200');
+            activeBtn.classList.add(c.border, 'ring-2', 'ring-offset-2');
+
+            const container = document.getElementById('jurusan-detail');
+            container.classList.remove('fade-in');
+            void container.offsetWidth;
+            container.classList.add('fade-in');
+
+            container.innerHTML = `
+                <div class="${c.bgHeader} p-8 md:p-10 text-white">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2 mb-3">
+                                <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold tracking-wider uppercase">
+                                    Kompetensi Keahlian • ${j.singkatan}
+                                </span>
+                                <span class="inline-block px-3 py-1 rounded-full bg-black/20 text-xs font-medium">
+                                    <i class="far fa-clock mr-1"></i> ${j.durasi}
+                                </span>
+                                <span class="inline-block px-3 py-1 rounded-full bg-black/20 text-xs font-medium">
+                                    <i class="far fa-images mr-1"></i> ${j.galeri.length} Foto Dokumentasi
+                                </span>
+                            </div>
+                            <h3 class="text-2xl md:text-4xl font-extrabold">${j.nama}</h3>
+                            <p class="text-white/90 mt-2 text-base md:text-lg">${j.tagline}</p>
+                        </div>
+                        <div class="w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-3xl md:text-4xl shrink-0">
+                            <i class="fas ${j.icon}"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-8 md:p-10 space-y-10">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="font-bold text-slate-900 text-lg flex items-center gap-2">
+                                <i class="fas fa-images ${c.text}"></i> Galeri Foto Jurusan ${j.singkatan} (${j.galeri.length} Foto)
+                            </h4>
+                            <span class="text-xs text-slate-500">Klik foto untuk memperbesar</span>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3.5">
+                            ${j.galeri.map((foto, idx) => `
+                                <button type="button" onclick="openLightbox('${kode}', ${idx})" class="group relative aspect-[4/3] rounded-xl overflow-hidden bg-slate-100 border border-slate-200 text-left focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                    <img src="${foto.src}" alt="${foto.caption}" loading="lazy" onerror="fallbackImage(this, '${j.singkatan} - Foto ${idx + 1}')" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/20 to-transparent flex flex-col justify-end p-2.5">
+                                        <span class="text-[10px] font-bold uppercase tracking-wider text-white/80">#${idx + 1}</span>
+                                        <p class="text-white text-xs font-semibold leading-snug line-clamp-2">${foto.caption}</p>
+                                    </div>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="lg:col-span-2">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Deskripsi Kompetensi Keahlian</h4>
+                            <p class="text-slate-700 leading-relaxed text-base">${j.deskripsi}</p>
+                        </div>
+                        <div class="p-5 rounded-2xl ${c.bgLight} border border-slate-200/60">
+                            <h4 class="font-bold text-slate-900 text-sm mb-2 flex items-center gap-2">
+                                <i class="fas fa-user-check ${c.text}"></i> Cocok Untuk Siapa?
+                            </h4>
+                            <p class="text-slate-700 text-sm leading-relaxed">${j.profilSiswa}</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80">
+                            <h4 class="font-bold text-slate-900 text-lg mb-4 flex items-center gap-2">
+                                <i class="fas fa-book-open ${c.text}"></i> Materi & Kurikulum Utama
+                            </h4>
+                            <ul class="space-y-3">
+                                ${j.materi.map(item => `
+                                    <li class="flex items-start gap-3 text-slate-700 text-sm md:text-base">
+                                        <i class="fas fa-check-circle ${c.text} mt-1 shrink-0"></i>
+                                        <span>${item}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+
+                        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80">
+                            <h4 class="font-bold text-slate-900 text-lg mb-4 flex items-center gap-2">
+                                <i class="fas fa-rocket ${c.text}"></i> Prospek Karier & Dunia Kerja
+                            </h4>
+                            <ul class="space-y-3">
+                                ${j.prospek.map(item => `
+                                    <li class="flex items-start gap-3 text-slate-700 text-sm md:text-base">
+                                        <i class="fas fa-briefcase text-slate-400 mt-1 shrink-0"></i>
+                                        <span>${item}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="p-6 rounded-2xl border border-slate-200">
+                            <h4 class="font-bold text-slate-900 text-base mb-4 flex items-center gap-2">
+                                <i class="fas fa-tools ${c.text}"></i> Software & Peralatan Praktik
+                            </h4>
+                            <div class="flex flex-wrap gap-2">
+                                ${j.tools.map(tool => `
+                                    <span class="px-3 py-1.5 rounded-lg text-xs font-semibold ${c.badge}">
+                                        ${tool}
+                                    </span>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <div class="p-6 rounded-2xl border border-slate-200">
+                            <h4 class="font-bold text-slate-900 text-base mb-4 flex items-center gap-2">
+                                <i class="fas fa-certificate ${c.text}"></i> Sertifikasi & Uji Kompetensi
+                            </h4>
+                            <ul class="space-y-2">
+                                ${j.sertifikasi.map(sertif => `
+                                    <li class="flex items-start gap-2.5 text-slate-700 text-sm">
+                                        <i class="fas fa-award ${c.text} mt-1 shrink-0"></i>
+                                        <span>${sertif}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="pt-6 border-t border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+                        <div class="flex items-start gap-3">
+                            <div class="w-9 h-9 rounded-lg ${c.bgLight} ${c.text} flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-slate-900">Fasilitas Laboratorium & Praktik</h5>
+                                <p class="text-slate-600 mt-1 leading-relaxed">${j.fasilitas}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-9 h-9 rounded-lg ${c.bgLight} ${c.text} flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fas fa-university"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-slate-900">Rekomendasi Jurusan Kuliah Lanjutan</h5>
+                                <p class="text-slate-600 mt-1 leading-relaxed">${j.kuliah}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderLightboxPhoto() {
+            const j = dataJurusan[currentLightboxKode];
+            const foto = j.galeri[currentLightboxIndex];
+            const img = document.getElementById('lightbox-img');
+
+            img.onerror = function () {
+                fallbackImage(img, `${j.singkatan} - Foto ${currentLightboxIndex + 1}`);
+            };
+            img.src = foto.src;
+            img.alt = foto.caption;
+
+            document.getElementById('lightbox-badge').textContent = `${j.singkatan} • ${j.nama}`;
+            document.getElementById('lightbox-caption').textContent = foto.caption;
+            document.getElementById('lightbox-counter').textContent = `Foto ${currentLightboxIndex + 1} dari ${j.galeri.length}`;
+        }
+
+        function openLightbox(kode, index) {
+            currentLightboxKode = kode;
+            currentLightboxIndex = index;
+            renderLightboxPhoto();
+
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function stepLightbox(delta) {
+            if (!currentLightboxKode) return;
+            const total = dataJurusan[currentLightboxKode].galeri.length;
+            currentLightboxIndex = (currentLightboxIndex + delta + total) % total;
+            renderLightboxPhoto();
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            currentLightboxKode = null;
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (!currentLightboxKode) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') stepLightbox(-1);
+            if (e.key === 'ArrowRight') stepLightbox(1);
+        });
+
+        selectJurusan('tkj');
+    </script>
+</body>
+</html>
