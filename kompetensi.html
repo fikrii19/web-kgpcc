@@ -272,6 +272,7 @@
                 <i class="fas fa-chevron-right"></i>
             </button>
             <img id="lightbox-img" src="" alt="" class="w-full max-h-[75vh] object-cover bg-slate-800">
+            <video id="lightbox-video" controls playsinline class="hidden w-full max-h-[75vh] bg-black"></video>
             <div class="p-4 md:p-5 bg-slate-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                     <span id="lightbox-badge" class="text-xs font-bold uppercase tracking-wider text-indigo-400"></span>
@@ -396,6 +397,7 @@
                         nama: "Foto Video",
                         icon: "fa-video",
                         img: "https://i.ibb.co.com/dwk5p8RV/IMG-20261203-WA0027.jpg",
+                        video: "img/dkv-video.mp4",
                         caption: "Fotografi Studio, Sinematografi & Video Editing",
                         deskripsi: "Fotografi produk & komersial, pencahayaan studio (lighting), sinematografi, penyuntingan video, hingga color grading."
                     },
@@ -463,6 +465,7 @@
                     { kategori: "Desain", src: "https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=800&q=80", caption: "Eksplorasi Warna, Tipografi & Layout Desain" },
                     { kategori: "Branding", src: "https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=800&q=80", caption: "Produksi Desain Grafis & Identitas Branding" },
                     { kategori: "Foto Video", src: "https://i.ibb.co.com/dwk5p8RV/IMG-20261203-WA0027.jpg", caption: "Sesi Fotografi & Pengaturan Kamera Studio" },
+                    { kategori: "Foto Video", video: "img/dkv-video.mp4", caption: "Video Kegiatan Praktik Jurusan DKV" },
                     { kategori: "Aplikasi", src: "https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=800&q=80", caption: "Perancangan Wireframe & Antarmuka Aplikasi (UI/UX)" },
                     { kategori: "Desain", src: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80", caption: "Dasar Seni Rupa, Sketsa & Ilustrasi Manual" },
                     { kategori: "Animasi", src: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80", caption: "Karya Seni Digital & Eksperimen Animasi 3D" },
@@ -481,32 +484,32 @@
                 profilSiswa: "Cocok bagi siswa yang rapi, terorganisir, memiliki kemampuan komunikasi yang baik, teliti dalam mengelola dokumen, serta percaya diri dalam berinteraksi dan melayani klien.",
                 bidang: [
                     {
-                        nama: "Administrasi Digital",
+                        nama: "Administrasi Perkantoran",
                         icon: "fa-laptop-file",
-                        img: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80",
-                        caption: "Otomatisasi Dokumen, Jadwal & Office Suite",
-                        deskripsi: "Pengelolaan korespondensi bisnis bilingual, penjadwalan eksekutif, serta pengolahan dokumen dan laporan digital terpadu."
+                        img: "img/mplb-administrasi-perkantoran.jpg",
+                        caption: "Mengelola Surat, Data, Laporan & Jadwal Rapat",
+                        deskripsi: "Administrasi Perkantoran adalah kegiatan mengelola dan mengatur seluruh pekerjaan kantor, mulai dari mengurus surat-menyurat, mengarsipkan dokumen, mengolah data, membuat laporan, mengatur jadwal rapat, hingga melayani tamu. Tujuannya agar pekerjaan kantor berjalan dengan tertib, rapi, efektif, dan efisien."
                     },
                     {
-                        nama: "Kearsipan Elektronik",
-                        icon: "fa-folder-tree",
-                        img: "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=800&q=80",
-                        caption: "Sistem E-Filing, Klasifikasi & Retensi Arsip",
-                        deskripsi: "Pengelolaan dokumen fisik dan arsip elektronik (E-Filing) dengan sistem indeksasi cepat dan standar keamanan data."
+                        nama: "Kearsipan",
+                        icon: "fa-box-archive",
+                        img: "img/mplb-kearsipan.jpg",
+                        caption: "Mengatur, Menyimpan & Merawat Dokumen",
+                        deskripsi: "Kearsipan adalah kegiatan mengatur, menyimpan, dan merawat dokumen atau surat agar tersusun rapi, aman, dan mudah ditemukan kembali saat dibutuhkan."
                     },
                     {
-                        nama: "Humas & Protokol",
+                        nama: "Pelayanan Bisnis",
                         icon: "fa-handshake",
-                        img: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80",
-                        caption: "Public Relations, Event Organizer & Protokoler",
-                        deskripsi: "Penyelenggaraan rapat dan acara resmi perusahaan, komunikasi publik, serta pengelolaan hubungan dengan mitra eksternal."
+                        img: "img/mplb-pelayanan-bisnis.jpg",
+                        caption: "Melayani Pelanggan dengan Ramah & Profesional",
+                        deskripsi: "Pelayanan Bisnis adalah kegiatan memberikan bantuan, informasi, dan layanan kepada pelanggan atau konsumen dengan ramah, sopan, dan profesional agar kebutuhan serta kepuasan pelanggan terpenuhi."
                     },
                     {
-                        nama: "Layanan Pelanggan",
-                        icon: "fa-headset",
-                        img: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=800&q=80",
-                        caption: "Service Excellence, Front Office & Komunikasi Bisnis",
-                        deskripsi: "Standar pelayanan prima pelanggan, penanganan keluhan profesional, serta tata kelola front office modern."
+                        nama: "Teknologi Perkantoran",
+                        icon: "fa-computer",
+                        img: "img/mplb-teknologi-perkantoran.jpg",
+                        caption: "Komputer, Printer, Scanner & Aplikasi Perkantoran",
+                        deskripsi: "Teknologi Perkantoran adalah penggunaan alat dan teknologi seperti komputer, printer, scanner, dan aplikasi perkantoran untuk membantu pekerjaan agar lebih cepat, mudah, dan efisien."
                     }
                 ],
                 materi: [
@@ -536,18 +539,12 @@
                 ],
                 kuliah: "Manajemen Bisnis, Administrasi Bisnis, Administrasi Publik, Ilmu Komunikasi, Hubungan Masyarakat (PR), dan Manajemen SDM.",
                 fasilitas: "Ruang Mini Office Simulasi Korporasi, Ruang Rapat (Meeting Room) Standar Industri, Lab Komputer Administrasi, dan Peralatan Resepsionis.",
-                galeriKategori: ["Semua", "Administrasi Digital", "Humas & Layanan", "Manajemen Kantor"],
+                galeriKategori: ["Semua", "Administrasi Perkantoran", "Kearsipan", "Pelayanan Bisnis", "Teknologi Perkantoran"],
                 galeri: [
-                    { kategori: "Manajemen Kantor", src: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80", caption: "Simulasi Ruang Kantor & Tata Letak Modern" },
-                    { kategori: "Manajemen Kantor", src: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=80", caption: "Koordinasi Tim, Rapat & Manajemen Proyek" },
-                    { kategori: "Humas & Layanan", src: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80", caption: "Pelatihan Komunikasi Bisnis & Presentasi" },
-                    { kategori: "Humas & Layanan", src: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=800&q=80", caption: "Layanan Pelanggan Prima & Hubungan Masyarakat" },
-                    { kategori: "Administrasi Digital", src: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80", caption: "Pengelolaan Dokumen, Jadwal & Administrasi Digital" },
-                    { kategori: "Humas & Layanan", src: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80", caption: "Simulasi Keprotokolan & Pertemuan Resmi" },
-                    { kategori: "Administrasi Digital", src: "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=800&q=80", caption: "Kolaborasi Perkantoran Berbasis Teknologi" },
-                    { kategori: "Manajemen Kantor", src: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=800&q=80", caption: "Evaluasi Kinerja & Tata Kelola Organisasi" },
-                    { kategori: "Humas & Layanan", src: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80", caption: "Etika Profesi & Penampilan Kerja Profesional" },
-                    { kategori: "Administrasi Digital", src: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=800&q=80", caption: "Negosiasi Bisnis & Koordinasi Layanan Mitra" }
+                    { kategori: "Administrasi Perkantoran", src: "img/mplb-administrasi-perkantoran.jpg", caption: "Administrasi Perkantoran: Mengolah Data, Laporan & Dokumen Kantor" },
+                    { kategori: "Kearsipan", src: "img/mplb-kearsipan.jpg", caption: "Kearsipan: Menata & Menyimpan Dokumen dengan Rapi" },
+                    { kategori: "Pelayanan Bisnis", src: "img/mplb-pelayanan-bisnis.jpg", caption: "Pelayanan Bisnis: Melayani Pelanggan secara Ramah & Profesional" },
+                    { kategori: "Teknologi Perkantoran", src: "img/mplb-teknologi-perkantoran.jpg", caption: "Teknologi Perkantoran: Memanfaatkan Komputer & Aplikasi Kantor" }
                 ]
             },
             akl: {
@@ -561,40 +558,55 @@
                 profilSiswa: "Cocok bagi siswa yang teliti, menyukai hitungan dan analisis data keuangan, jujur, sistematis, serta tertarik bekerja di sektor perbankan, keuangan perusahaan, maupun perpajakan.",
                 bidang: [
                     {
-                        nama: "Akuntansi Komputer",
+                        nama: "Siklus Akuntansi",
+                        icon: "fa-rotate",
+                        img: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=80",
+                        caption: "Alur Pencatatan dari Bukti Transaksi sampai Laporan",
+                        deskripsi: "Tahapan akuntansi dari bukti transaksi, jurnal, buku besar, neraca saldo, hingga penyusunan laporan keuangan."
+                    },
+                    {
+                        nama: "Dasar Akuntansi",
+                        icon: "fa-book",
+                        img: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=800&q=80",
+                        caption: "Konsep, Persamaan Akuntansi & Pencatatan Dasar",
+                        deskripsi: "Pemahaman konsep dasar akuntansi, persamaan akuntansi, akun, serta pencatatan transaksi keuangan secara benar."
+                    },
+                    {
+                        nama: "Akuntansi Perusahaan Jasa dan Dagang",
+                        icon: "fa-store",
+                        img: "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=800&q=80",
+                        caption: "Pembukuan Perusahaan Jasa & Perusahaan Dagang",
+                        deskripsi: "Praktik pembukuan perusahaan jasa dan dagang, termasuk persediaan barang, pembelian, penjualan, dan laporan laba rugi."
+                    },
+                    {
+                        nama: "Akuntansi Pemerintah",
+                        icon: "fa-landmark",
+                        img: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80",
+                        caption: "Pencatatan Keuangan Lembaga & Instansi Pemerintah",
+                        deskripsi: "Pengenalan pencatatan dan pelaporan keuangan pada lembaga dan instansi pemerintah sesuai standar yang berlaku."
+                    },
+                    {
+                        nama: "Penggunaan Komputer Akuntansi",
                         icon: "fa-desktop",
                         img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
-                        caption: "Siklus Akuntansi Digital via MYOB, Accurate & Zahir",
-                        deskripsi: "Penyusunan jurnal, buku besar, neraca saldo, hingga laporan laba rugi otomatis menggunakan software akuntansi industri."
+                        caption: "Akuntansi Terkomputerisasi via MYOB, Accurate & Excel",
+                        deskripsi: "Penggunaan software akuntansi dan aplikasi pengolah angka untuk mempercepat dan merapikan pembukuan."
                     },
                     {
-                        nama: "Administrasi Pajak",
-                        icon: "fa-file-invoice-dollar",
-                        img: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=800&q=80",
-                        caption: "Perhitungan PPh, PPN, E-Faktur & Pelaporan Digital",
-                        deskripsi: "Perhitungan kewajiban pajak badan maupun pribadi serta simulasi pelaporan elektronik melalui sistem perpajakan."
-                    },
-                    {
-                        nama: "Layanan Perbankan",
-                        icon: "fa-building-columns",
-                        img: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=800&q=80",
-                        caption: "Simulasi Teller, Kas & Operasional Bank Mini",
-                        deskripsi: "Praktik transaksi perbankan harian, pengelolaan kas kecil, rekonsiliasi bank, dan layanan nasabah di Bank Mini sekolah."
-                    },
-                    {
-                        nama: "Audit & Analisis Data",
-                        icon: "fa-chart-line",
-                        img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
-                        caption: "Pemeriksaan Bukti Transaksi & Spreadsheet Finansial",
-                        deskripsi: "Verifikasi dokumen keuangan, penyusunan anggaran perusahaan, dan pengolahan model analisis data dengan Excel Advanced."
+                        nama: "Praktik dalam Dunia Usaha dan Industri",
+                        icon: "fa-industry",
+                        img: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=80",
+                        caption: "PKL & Pengalaman Kerja Langsung di Dunia Usaha",
+                        deskripsi: "Praktik kerja lapangan di perusahaan, perbankan, atau kantor akuntan agar siswa terbiasa dengan suasana kerja nyata."
                     }
                 ],
                 materi: [
-                    "Akuntansi Dasar & Praktikum Siklus Akuntansi Jasa, Dagang & Manufaktur",
-                    "Komputer Akuntansi Berbasis Software Industri (MYOB, Accurate & Zahir)",
-                    "Administrasi Pajak (Perhitungan & Pelaporan PPh, PPN, serta E-Faktur)",
-                    "Akuntansi Lembaga / Instansi Pemerintah & Keuangan Daerah",
-                    "Pengelolaan Kas, Perbankan Dasar & Aplikasi Pengolah Angka (Spreadsheet)"
+                    "Siklus Akuntansi",
+                    "Dasar Akuntansi",
+                    "Akuntansi Perusahaan Jasa dan Dagang",
+                    "Akuntansi Pemerintah",
+                    "Penggunaan Komputer Akuntansi",
+                    "Praktik dalam Dunia Usaha dan Industri"
                 ],
                 tools: [
                     "MYOB Accounting & Accurate Accounting Software",
@@ -616,18 +628,14 @@
                 ],
                 kuliah: "Akuntansi, Manajemen Keuangan, Perpajakan, Perbankan Syariah/Konvensional, Ekonomi Pembangunan, dan Ilmu Aktuaria.",
                 fasilitas: "Bank Mini Sekolah (Simulasi Transaksi Perbankan), Lab Komputer Akuntansi Berlisensi Resmi, dan Ruang Simulasi Perpajakan.",
-                galeriKategori: ["Semua", "Laporan & Audit", "Perbankan & Kas", "Perpajakan & Data"],
+                galeriKategori: ["Semua", "Siklus Akuntansi", "Dasar Akuntansi", "Akuntansi Perusahaan Jasa dan Dagang", "Akuntansi Pemerintah", "Penggunaan Komputer Akuntansi", "Praktik dalam Dunia Usaha dan Industri"],
                 galeri: [
-                    { kategori: "Laporan & Audit", src: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=80", caption: "Penyusunan Laporan Keuangan & Analisis Anggaran" },
-                    { kategori: "Perpajakan & Data", src: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80", caption: "Pengolahan Data Finansial & Grafik Performa" },
-                    { kategori: "Perbankan & Kas", src: "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=800&q=80", caption: "Pemantauan Indikator Keuangan & Pasar" },
-                    { kategori: "Perbankan & Kas", src: "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=800&q=80", caption: "Perencanaan Kas & Manajemen Keuangan" },
-                    { kategori: "Perbankan & Kas", src: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=800&q=80", caption: "Simulasi Transaksi Perbankan & Pembayaran" },
-                    { kategori: "Perpajakan & Data", src: "https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?auto=format&fit=crop&w=800&q=80", caption: "Rekapitulasi Data Spreadsheet & Audit Dasar" },
-                    { kategori: "Laporan & Audit", src: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80", caption: "Dashboard Akuntansi & Pelaporan Digital" },
-                    { kategori: "Perpajakan & Data", src: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=800&q=80", caption: "Analisis Tren Ekonomi & Angka Finansial" },
-                    { kategori: "Perpajakan & Data", src: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=800&q=80", caption: "Pemeriksaan Dokumen Transaksi & Perpajakan" },
-                    { kategori: "Laporan & Audit", src: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80", caption: "Konsultasi & Pelaporan Keuangan Profesional" }
+                    { kategori: "Siklus Akuntansi", src: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=80", caption: "Siklus Akuntansi: Alur Pencatatan dari Bukti Transaksi sampai Laporan" },
+                    { kategori: "Dasar Akuntansi", src: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=800&q=80", caption: "Dasar Akuntansi: Konsep, Persamaan Akuntansi & Pencatatan Dasar" },
+                    { kategori: "Akuntansi Perusahaan Jasa dan Dagang", src: "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=800&q=80", caption: "Akuntansi Perusahaan Jasa dan Dagang: Pembukuan Perusahaan Jasa & Perusahaan Dagang" },
+                    { kategori: "Akuntansi Pemerintah", src: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80", caption: "Akuntansi Pemerintah: Pencatatan Keuangan Lembaga & Instansi Pemerintah" },
+                    { kategori: "Penggunaan Komputer Akuntansi", src: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80", caption: "Penggunaan Komputer Akuntansi: Akuntansi Terkomputerisasi via MYOB, Accurate & Excel" },
+                    { kategori: "Praktik dalam Dunia Usaha dan Industri", src: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=80", caption: "Praktik dalam Dunia Usaha dan Industri: PKL & Pengalaman Kerja Langsung di Dunia Usaha" }
                 ]
             }
         };
@@ -837,7 +845,7 @@
                 <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3.5 fade-in">
                     ${daftarFoto.map((foto, idx) => `
                         <button type="button" onclick="openLightbox('${kode}', ${idx}, 'galeri')" class="group relative aspect-[4/3] rounded-xl overflow-hidden bg-slate-100 border border-slate-200 text-left focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                            <img src="${foto.src}" alt="${foto.caption}" loading="lazy" onerror="fallbackImage(this, '${j.singkatan} - Foto ${idx + 1}')" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                            ${foto.video ? `<video src="${foto.video}#t=0.5" muted playsinline preload="metadata" class="w-full h-full object-cover bg-slate-800"></video><span class="absolute inset-0 flex items-center justify-center pointer-events-none"><span class="w-10 h-10 rounded-full bg-black/60 text-white flex items-center justify-center"><i class="fas fa-play"></i></span></span>` : `<img src="${foto.src}" alt="${foto.caption}" loading="lazy" onerror="fallbackImage(this, '${j.singkatan} - Foto ${idx + 1}')" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">`}
                             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/20 to-transparent flex flex-col justify-between p-2.5">
                                 <div class="flex justify-between items-start">
                                     ${foto.kategori ? `<span class="px-2 py-0.5 rounded-md bg-black/50 backdrop-blur-sm text-[10px] font-semibold text-white/95">${foto.kategori}</span>` : '<span></span>'}
@@ -1063,9 +1071,16 @@
         function renderLightboxPhoto() {
             const j = dataJurusan[currentLightboxKode];
             const img = document.getElementById('lightbox-img');
+            const vid = document.getElementById('lightbox-video');
+            const showMedia = (videoSrc) => {
+                vid.pause();
+                if (videoSrc) { vid.src = videoSrc; vid.classList.remove('hidden'); img.classList.add('hidden'); }
+                else { vid.removeAttribute('src'); vid.load(); vid.classList.add('hidden'); img.classList.remove('hidden'); }
+            };
 
             if (currentLightboxMode === "bidang" && j.bidang) {
                 const item = j.bidang[currentLightboxIndex];
+                showMedia(item.video);
                 img.onerror = function () {
                     fallbackImage(img, `${j.singkatan} - ${item.nama}`);
                 };
@@ -1080,10 +1095,11 @@
 
             const daftarFoto = getFilteredGaleri(currentLightboxKode, activeGaleriFilter);
             const foto = daftarFoto[currentLightboxIndex];
+            showMedia(foto.video);
             img.onerror = function () {
                 fallbackImage(img, `${j.singkatan} - Foto ${currentLightboxIndex + 1}`);
             };
-            img.src = foto.src;
+            if (foto.src) img.src = foto.src;
             img.alt = foto.caption;
 
             const filterLabel = activeGaleriFilter !== "Semua" ? ` • Kategori ${activeGaleriFilter}` : "";
@@ -1118,6 +1134,8 @@
             const modal = document.getElementById('lightbox-modal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
+            const v = document.getElementById('lightbox-video');
+            if (v) { v.pause(); v.classList.add('hidden'); }
             currentLightboxKode = null;
         }
 

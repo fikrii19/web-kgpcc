@@ -27,11 +27,13 @@
     { singkat: "AKL",  nama: "Akuntansi & Keuangan Lembaga",            warna: "var(--navy)",   fokus: "Pembukuan keuangan, perpajakan, audit, dan akuntansi komputer." }
   ];
   const projects = [
-    { nama: "Project Penggunaan Ruangan", deskripsi: "Panduan memakai ruang arsip, kantin, dan kamar mandi.", status: "Finished", tab: "Penggunaan Ruangan" },
-    { nama: "Project Informasi Kompetensi Keahlian", deskripsi: "Profil 4 jurusan (TKJ, DKV, MPLB, AKL): kurikulum, alat praktik, sertifikasi, galeri foto, dan perbandingan.", status: "Finished", tab: "Informasi Kompetensi Keahlian" }
+    { nama: "Project Penggunaan Ruangan", ikon: "\ud83c\udfeb", deskripsi: "Panduan memakai ruang arsip, kantin, dan kamar mandi.", status: "Finished", progres: 100, tab: "Penggunaan Ruangan" },
+    { nama: "Project Informasi Kompetensi Keahlian", ikon: "\ud83c\udf93", deskripsi: "Profil 4 jurusan (TKJ, DKV, MPLB, AKL): kurikulum, alat praktik, sertifikasi, galeri foto, dan perbandingan.", status: "Finished", progres: 100, tab: "Informasi Kompetensi Keahlian" },
+    { nama: "Project Tanaman", ikon: "\ud83c\udf31", deskripsi: "Poster edukasi tentang tanaman: mengenal jenis tanaman, manfaatnya, dan cara merawatnya.", status: "Finished", progres: 100, tab: "Tanaman" },
+    { nama: "Project Portal Alumni Terpadu", ikon: "\ud83e\udd1d", deskripsi: "Pengembangan fitur baru untuk pelacakan alumni dan lowongan kerja.", status: "Berjalan", progres: 70 }
   ];
   // tab yang punya halaman sendiri: kalau dipencet langsung pindah halaman
-  const halamanTab = { "Penggunaan Ruangan": "ruangan.html", "Informasi Kompetensi Keahlian": "kompetensi.html" };
+  const halamanTab = { "Penggunaan Ruangan": "ruangan.html", "Informasi Kompetensi Keahlian": "kompetensi.html", "Tanaman": "tanaman.html" };
   /* Tiap anggota: kartu = gambar ID card (folder kartu/), idcard = link dari QR di kartunya (boleh dikosongkan). */
   const divisi = [
     { nama: "Leadership", anggota: [
@@ -168,7 +170,7 @@
   }
 
   if ($("profilStats")) {
-    [[totalAnggota, "Anggota"], [divisi.length, "Divisi"], [projects.length, "Project selesai"]].forEach(([angka, label]) => {
+    [[totalAnggota, "Anggota"], [divisi.length, "Divisi"], [projects.filter(p => p.status === "Finished").length, "Project selesai"]].forEach(([angka, label]) => {
       const kotak = el("div");
       kotak.append(el("b", "", String(angka)), el("span", "", label));
       $("profilStats").append(kotak);
@@ -217,16 +219,34 @@
     const tampilkanProject = pilih => {
       wadahProject.replaceChildren();
       projects.filter(p => pilih === "Semua" || p.status === pilih).forEach(p => {
-        const card = el("article", "project");
-        card.append(el("h3", "", p.nama), el("p", "", p.deskripsi), el("span", "tag", p.status));
-        // klik kartu langsung pindah ke halaman project-nya
-        card.style.cursor = "pointer";
-        card.tabIndex = 0;
-        const buka = () => { location.href = halamanTab[p.tab]; };
-        card.addEventListener("click", buka);
-        card.addEventListener("keydown", e => { if (e.key === "Enter") buka(); });
+        const card = el("article", "project kartu-project");
+        const selesai = p.status === "Finished";
+        const pil = el("span", "status " + (selesai ? "selesai" : "jalan"), selesai ? "Status: Selesai " + p.progres + "%" : "Status: Sedang Berjalan (" + p.progres + "%)");
+        card.append(el("div", "ikon-project", p.ikon || ""), el("h3", "", p.nama), el("p", "", p.deskripsi), pil);
+        if (!selesai) {
+          const bar = el("div", "bar"), isi = el("i");
+          isi.style.width = p.progres + "%";
+          bar.append(isi); card.append(bar);
+        }
+        const tujuan = halamanTab[p.tab];
+        const tombol = el("button", "btn-detail", (selesai ? "Lihat Detail" : "Lihat Progress") + " \u2192");
+        tombol.type = "button";
+        tombol.addEventListener("click", () => { if (tujuan) location.href = tujuan; });
+        card.append(tombol);
+        if (tujuan) {
+          card.style.cursor = "pointer"; card.tabIndex = 0;
+          card.addEventListener("click", e => { if (e.target !== tombol) location.href = tujuan; });
+          card.addEventListener("keydown", e => { if (e.key === "Enter") location.href = tujuan; });
+        }
         wadahProject.append(card);
       });
+      const statBox = $("projStats");
+      if (statBox) {
+        statBox.replaceChildren();
+        [["Total Project:", projects.length], ["Finished:", projects.filter(p => p.status === "Finished").length]].forEach(([l, n]) => {
+          const k = el("div"); k.append(el("span", "", l), el("b", "", String(n))); statBox.append(k);
+        });
+      }
     };
     buatTabs(tab, ["Semua", ...Object.keys(halamanTab), "Finished"], pilih => {
       if (halamanTab[pilih]) location.href = halamanTab[pilih];

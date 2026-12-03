@@ -305,3 +305,25 @@ dialog.lightbox::backdrop { background: rgba(10, 20, 35, .85); }
 #ruangan .btn.wa { background: var(--wa); border-color: var(--wa); color: var(--white); }
 #ruangan .btn.wa:hover { background: #157a40; }
 #ruangan .back { display: inline-block; margin-bottom: 20px; color: var(--navy); font-weight: 600; text-decoration: none; }
+
+/* ===== HALAMAN PROJECT (gaya dashboard) ===== */
+.hero-project .hp-isi { display:flex; justify-content:space-between; align-items:flex-start; gap:32px; }
+.hero-project .hp-teks { flex:1; }
+.hero-project .hp-teks p { max-width:78ch; font-size:.98rem; }
+.hp-side { flex:0 0 auto; display:flex; flex-direction:column; gap:14px; align-items:stretch; }
+.hp-stat { display:flex; gap:28px; justify-content:center; border:1.5px solid rgba(255,255,255,.75); border-radius:4px; padding:14px 26px; text-align:center; }
+.hp-stat span { display:block; font-size:.88rem; color:#dbe5f4; }
+.hp-stat b { display:block; font-size:2rem; line-height:1.2; }
+.kartu-project { text-align:left; border-radius:4px; display:flex; flex-direction:column; align-items:flex-start; gap:8px; transition:transform .18s, box-shadow .18s; }
+.kartu-project:hover { transform:translateY(-3px); box-shadow:0 12px 26px rgba(11,36,71,.1); }
+.kartu-project .ikon-project { align-self:center; font-size:3rem; line-height:1; margin-bottom:6px; }
+.kartu-project h3 { font-size:1.05rem; margin:0; }
+.kartu-project p { color:var(--ink); font-size:.92rem; margin:0; }
+.kartu-project .status { font-size:.85rem; border-radius:999px; padding:2px 12px; border:1.5px solid; }
+.kartu-project .status.selesai { background:#e6f7ea; border-color:#37a05a; color:#1f6b3a; }
+.kartu-project .status.jalan { background:#fdeccf; border-color:#e8a33a; color:#8a5410; }
+.kartu-project .bar { width:100%; height:6px; background:#e5e9f0; border-radius:99px; overflow:hidden; }
+.kartu-project .bar i { display:block; height:100%; background:var(--orange); }
+.kartu-project .btn-detail { font:inherit; font-size:.88rem; background:var(--white); color:var(--navy); border:1px solid var(--navy); border-radius:3px; padding:5px 12px; cursor:pointer; box-shadow:0 2px 4px rgba(11,36,71,.15); margin-top:2px; }
+.kartu-project .btn-detail:hover { background:var(--blue-soft); }
+@media (max-width:760px) { .hero-project .hp-isi { flex-direction:column; } .hp-side { width:100%; } }
