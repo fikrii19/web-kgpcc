@@ -30,10 +30,11 @@
     { nama: "Project Penggunaan Ruangan", ikon: "\ud83c\udfeb", deskripsi: "Panduan memakai ruang arsip, kantin, dan kamar mandi.", status: "Finished", progres: 100, tab: "Penggunaan Ruangan" },
     { nama: "Project Informasi Kompetensi Keahlian", ikon: "\ud83c\udf93", deskripsi: "Profil 4 jurusan (TKJ, DKV, MPLB, AKL): kurikulum, alat praktik, sertifikasi, galeri foto, dan perbandingan.", status: "Finished", progres: 100, tab: "Informasi Kompetensi Keahlian" },
     { nama: "Project Tanaman", ikon: "\ud83c\udf31", deskripsi: "Poster edukasi tentang tanaman: mengenal jenis tanaman, manfaatnya, dan cara merawatnya.", status: "Finished", progres: 100, tab: "Tanaman" },
+    { nama: "Project Tugas SE, JE & Trainee", ikon: "\ud83d\udcc4", deskripsi: "Hasil tugas SE, JE 1 & JE 2, serta Trainee & AE, lengkap dengan pratinjau file.", status: "Finished", progres: 100, tab: "Tugas SE, JE & Trainee" },
     { nama: "Project Portal Alumni Terpadu", ikon: "\ud83e\udd1d", deskripsi: "Pengembangan fitur baru untuk pelacakan alumni dan lowongan kerja.", status: "Berjalan", progres: 70 }
   ];
   // tab yang punya halaman sendiri: kalau dipencet langsung pindah halaman
-  const halamanTab = { "Penggunaan Ruangan": "ruangan.html", "Informasi Kompetensi Keahlian": "kompetensi.html", "Tanaman": "tanaman.html" };
+  const halamanTab = { "Penggunaan Ruangan": "ruangan.html", "Informasi Kompetensi Keahlian": "kompetensi.html", "Tanaman": "tanaman.html", "Tugas SE, JE & Trainee": "tugas.html" };
   /* Tiap anggota: kartu = gambar ID card (folder kartu/), idcard = link dari QR di kartunya (boleh dikosongkan). */
   const divisi = [
     { nama: "Leadership", anggota: [

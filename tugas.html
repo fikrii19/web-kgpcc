@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Tugas SE, JE &amp; Trainee | KG PCC 08</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-halaman="project">
+<main>
+  <section class="hero kecil">
+    <div class="wrap"><h1>Project Tugas SE, JE &amp; Trainee</h1><p>Pratinjau folder hasil tugas SE, JE 1 &amp; JE 2, serta Trainee &amp; AE.</p></div>
+  </section>
+  <section>
+    <div class="wrap">
+      <p style="margin-bottom:16px"><a class="btn-utama" href="project.html">&larr; Kembali ke Project</a></p>
+      <div class="tabs" id="tabTugas" role="group" aria-label="Pilih tugas"></div>
+      <p style="margin-bottom:10px"><a id="linkAsli" class="btn-garis-gelap" target="_blank" rel="noopener">Buka di Google Drive</a></p>
+      <iframe id="preview" title="Pratinjau tugas" style="width:100%;height:80vh;border:1px solid var(--line);border-radius:6px;background:#fff" allow="autoplay"></iframe>
+      <p class="sub" style="margin-top:12px">Kalau pratinjau tidak muncul, pastikan akses file di Drive diubah ke "Siapa saja yang memiliki link", atau klik tombol Buka di Google Drive.</p>
+    </div>
+  </section>
+</main>
+<script src="app.js"></script>
+<script>
+  const tugas = [
+    { nama: "SE", id: "1N_s5FRS7FO2LxSGCaVuR6BVZ9UP4p1Uy" },
+    { nama: "JE 1 & JE 2", id: "19InWF3Z7hN_5AhDFoEFLOpj9pq_HiLDA" },
+    { nama: "Trainee & AE", id: "1xJqmkLhAi04hxSRE-dSEl9iRr9Qwq6DC" }
+  ];
+  const tabT = document.getElementById("tabTugas");
+  tugas.forEach((t, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = t.nama;
+    b.addEventListener("click", () => {
+      tabT.querySelectorAll("button").forEach(x => x.classList.toggle("aktif", x === b));
+      document.getElementById("preview").src = "https://drive.google.com/embeddedfolderview?id=" + t.id + "#grid";
+      document.getElementById("linkAsli").href = "https://drive.google.com/drive/folders/" + t.id;
+    });
+    tabT.append(b);
+    if (i === 0) b.click();
+  });
+</script>
+</body>
+</html>
